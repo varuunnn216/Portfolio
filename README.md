@@ -72,7 +72,13 @@ npm run build
 ```
 
 ## Preview
-Live demo: https://varun-singh.vercel.app/
+Live demo: https://varun-singh-portfolio.vercel.app/
+
+## Featured Projects
+- **[Data Chaos Lab](https://data-chaos-lab.vercel.app/)** ([Repo](https://github.com/varuunnn216/data-chaos-lab)) — In-browser data-cleaning benchmark powered by Pyodide (WebAssembly), React, and TypeScript.
+- **[RAG Workbench](https://rag-eval-service.vercel.app/)** ([Repo](https://github.com/varuunnn216/rag-eval-service)) — FastAPI + pgvector hybrid RAG service with RRF, cross-encoder reranking, and a 72-question evaluation harness.
+- **[SDLC Agent Orchestrator](https://sdlc-ai-flow.vercel.app/)** ([Repo](https://github.com/varuunnn216/sdlc-agent-orchestrator)) — Human-in-the-loop coding agent using scoped MCP tools and Vitest verification.
+- **[Scientific Compound Data Explorer](https://scientific-dashboard-ui.vercel.app/)** ([Repo](https://github.com/varuunnn216/Scientific-Dashboard)) — Interactive D3.js + FastAPI + PostgreSQL scientific dashboard.
 
 ## Author
 Varun Singh

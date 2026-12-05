@@ -18,6 +18,35 @@ export const PROFILE = {
 
 export const FEATURED_PROJECTS = [
   {
+    id: "data-chaos-lab",
+    title: "Data Chaos Lab",
+    status: "Live",
+    domain: "data-chaos-lab.vercel.app",
+    liveUrl: "https://data-chaos-lab.vercel.app/",
+    repoUrl: "https://github.com/varuunnn216/data-chaos-lab",
+    image: "/projects/data-chaos-lab.png",
+    imageAlt:
+      "Data Chaos Lab in-browser benchmark interface showing Cell Repair F1 scores, cell-level diff viewer, and held-out leaderboard",
+    summary:
+      "In-browser data-cleaning benchmark powered by Pyodide (WebAssembly): generates synthetic tables, injects deterministic ledger-tracked corruptions, runs cleaners in an isolated Web Worker, and scores every cell on Cell Repair F1, collateral damage, and idempotency.",
+    tech: ["Pyodide (WASM)", "Python", "pandas", "React", "TypeScript", "Vite", "Playwright"],
+    evalLabel:
+      "Frozen held-out seeds 2001–2020 (180 unique cases, 1,140 Pyodide sandbox trials; LLM coverage partial)",
+    metrics: [
+      { label: "Author baseline F1", end: 34.6, suffix: "%", decimals: 1, note: "not like-for-like" },
+      { label: "Generic baseline F1", end: 25.0, suffix: "%", decimals: 1, note: "schema-only, 30/180 idempotent" },
+      { label: "Baseline damage", end: 0.0, suffix: "%", decimals: 1, note: "180/180 cases" },
+      { label: "Sandbox trials", end: 1140, suffix: "", decimals: 0, note: "180 unique cases" },
+      { label: "WASM transfer", end: 13.0, suffix: " MiB", decimals: 1, note: "on-demand, SW cached" },
+      { label: "Scoring (2k rows)", end: 310, suffix: " ms", decimals: 0, note: "mean in Pyodide" },
+    ],
+    improvements: [
+      "Fix generic_baseline idempotency (currently 30/180) and re-evaluate on new frozen seeds 3001–3020 for v1.1.",
+      "Author Prompt v3 with explicit guidance for invalid dates (e.g. 2024-02-31) without try/except exceptions.",
+      "Investigate gemini-3.6-flash transport timeouts under longer request timeouts for thinking models.",
+    ],
+  },
+  {
     id: "rag-workbench",
     title: "RAG Workbench",
     status: "Live",

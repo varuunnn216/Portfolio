@@ -118,13 +118,6 @@ export const SCIENTIFIC_PROJECT = {
 
 export const COMPACT_PROJECTS = [
   {
-    title: "Infinity-Plus",
-    description:
-      "Responsive pharmacy web application for medicine requests and prescription uploads.",
-    repoUrl: "https://github.com/varuunnn216/Infinity-Plus",
-    tech: ["Next.js", "Tailwind CSS"],
-  },
-  {
     title: "URL Shortener",
     description: "Fast URL shortening web server and CLI tool built with Rust and Warp.",
     repoUrl: "https://github.com/varuunnn216/url_shortener",

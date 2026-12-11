@@ -145,15 +145,6 @@ export const EXPERIENCE = [
     ],
     metrics: EXPERIENCE_METRICS.accenture,
   },
-  {
-    id: "f6",
-    company: "F6 IT Services",
-    location: "",
-    role: "Full Stack Developer",
-    period: "Jul 2023 – Jan 2024",
-    points: [],
-    metrics: EXPERIENCE_METRICS.f6,
-  },
 ];
 
 export const EDUCATION = {

@@ -7,5 +7,4 @@ export const EXPERIENCE_METRICS = {
   accenture: [
     // Example: "Resolved X% of 15 eval tickets",
   ],
-  f6: [],
 };

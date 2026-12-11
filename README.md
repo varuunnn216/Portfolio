@@ -1,92 +1,87 @@
-# 🌐 Varun Singh — Developer Portfolio
+# Varun Singh — Portfolio
 
-Welcome to my **personal developer portfolio**, a fully responsive and interactive web experience built using **React.js** and **Tailwind CSS**, inspired by the visual aesthetics of **Netflix** and the smoothness of **modern animation frameworks**.
+Personal portfolio of **Varun Singh**, a software engineer building agentic AI systems (RAG, MCP and tool-using agents) with Python, TypeScript and React. Based in Hyderabad.
 
-This portfolio is a reflection of my work, projects, and software engineering philosophy — combining clean code, powerful visuals, and smooth user experience.
+**Live:** https://varun-singh-portfolio.vercel.app/
 
----
-
-## 🚀 Tech Stack
-
-**Frontend:**
-- ⚛️ React.js (Functional Components + Hooks)
-- 💨 Tailwind CSS for modern, responsive styling
-- 🎨 Framer Motion & GSAP for sleek animations
-- 🌀 Custom shader-based components (`GradientBlinds`, `LiquidEther`)
-- 🌈 Dynamic UI elements with responsive scaling and transitions
-
-**Build & Deployment:**
-- 🧱 Vite (Lightning-fast React environment)
-- ☁️ Deployable on Netlify / Vercel / GitHub Pages
+A single-page, prerendered React site with case-study style project cards, real evaluation metrics, and a dark/light theme.
 
 ---
 
-## 🧠 Features
+## What's on the site
 
-- 🎬 **Netflix-inspired Interface** – Interactive profile selector with 3D lighting & smooth transitions.  
-- 💻 **Dynamic Pages**:
-  - **About** – Highlights my journey as a software engineer.
-  - **Skills** – Showcases my tech stack with an animated gradient background.
-  - **Projects** – Organized and optimized project cards with lazy-loaded images.
-  - **Contact** – Integrated with **Formspree** for direct message delivery.
-- 🧭 **Custom GSAP-based Pill Navigation** – A stylish, glowing navigation bar with hover transitions.
-- ⚡ **Optimized Performance** – Lazy image loading, deferred decoding, and responsive rendering.
-- 🔥 **Fully Responsive** – Works seamlessly across all screen sizes.
+- **Hero** — headline, focus areas and availability (open to Forward Deployed Engineer and AI Engineer roles: remote, Hyderabad, Bengaluru, Chennai).
+- **About** — 3+ years of full-stack experience; on Accenture's AI in SDLC team since Feb 2026.
+- **Featured projects** — each with live demo, repo, key metrics and planned improvements:
+  - **[Data Chaos Lab](https://data-chaos-lab.vercel.app/)** ([repo](https://github.com/varuunnn216/data-chaos-lab)) — in-browser data-cleaning benchmark (Pyodide/WASM, pandas, React, TypeScript) scored on Cell Repair F1, collateral damage and idempotency.
+  - **[RAG Workbench](https://rag-eval-service.vercel.app/)** ([repo](https://github.com/varuunnn216/rag-eval-service)) — FastAPI + pgvector hybrid RAG (dense + full-text with RRF), cross-encoder reranking, citations, abstention, and a 72-question eval harness.
+  - **[SDLC Agent Orchestrator](https://sdlc-ai-flow.vercel.app/)** ([repo](https://github.com/varuunnn216/sdlc-agent-orchestrator)) — human-in-the-loop agent that turns a ticket into a verified code change via scoped MCP tools and Vitest, with multi-LLM fallback.
+- **Other projects** — [Scientific Compound Data Explorer](https://scientific-dashboard-ui.vercel.app/) (React, D3, FastAPI, PostgreSQL), [URL Shortener](https://github.com/varuunnn216/url_shortener) (Rust, Warp), [Self-Driving RC Car](https://github.com/varuunnn216/Self-Driving-RC-Car) (Python, OpenCV, Raspberry Pi).
+- **Experience, education and certifications**
+- **Skills** — AI & agents, languages & backend, frontend, data & tools, delivery.
+- **Contact** — email, LinkedIn, GitHub.
 
----
+## Features
 
-## 📂 Folder Structure
+- Single-page layout with anchor navigation and skip-to-content link
+- Dark / light theme toggle (remembers your choice, no flash on load)
+- Scroll-reveal and motion effects that respect `prefers-reduced-motion`
+- Inline architecture diagrams for the RAG and SDLC projects
+- Prerendered HTML (SSR at build time) for fast first paint and SEO
+- Auto-generated Open Graph image, favicons, `robots.txt` and `sitemap.xml`
+- Optional resume download (shown only if `public/resume.pdf` exists)
+- Security headers (CSP, X-Frame-Options, etc.) via `vercel.json`
+
+## Tech stack
+
+- **React 19** + **Vite 6**
+- **Tailwind CSS 3**
+- **OGL** (WebGL hero background), **lucide-react** icons
+- Plus Jakarta Sans + JetBrains Mono via Fontsource
+- **@resvg/resvg-js** for build-time OG image / favicon generation
+- **Playwright** smoke test
+- Deployed on **Vercel**
+
+## Project structure
 
 ```text
 src/
-├── components/   # Reusable UI components
-├── pages/        # Main portfolio pages
-├── App.jsx       # Main React component with routing
-├── main.jsx      # React entry point
-└── index.css     # Tailwind and global styles
+├── App.jsx                  # The whole single-page site
+├── main.jsx                 # Client entry (hydrates prerendered HTML)
+├── entry-server.jsx         # SSR entry used by the prerender step
+├── data/
+│   ├── portfolio.js         # All site content: profile, projects, experience, skills
+│   └── experienceMetrics.js
+├── components/              # Hero background, diagrams, motion primitives
+└── index.css                # Tailwind + global styles
+scripts/
+├── generate-assets.mjs      # OG image, favicons, robots.txt, sitemap.xml
+└── prerender.mjs            # Renders App to static HTML into dist/
+tests/
+└── smoke.mjs                # Playwright smoke test against dist/
 ```
 
----
+To update site content, edit `src/data/portfolio.js`.
 
-## 🧰 Installation & Setup
+## Getting started
 
-### 1️⃣ Clone the repository
 ```bash
 git clone https://github.com/varuunnn216/portfolio.git
 cd portfolio
-```
-
-### 2️⃣ Install dependencies
-```bash
 npm install
+npm run dev          # local dev server
+npm run build        # assets + client build + SSR prerender into dist/
+npm run preview      # serve the production build on :4173
+npm run test:smoke   # Playwright smoke test (run after build)
 ```
 
-### 3️⃣ Run the development server
-```bash
-npm run dev
-```
+Set `SITE_URL` to override the canonical URL used in meta tags, the OG image and the sitemap (defaults to `https://varun-singh-portfolio.vercel.app`).
 
-### 4️⃣ Build for production
-```bash
-npm run build
-```
+## Contact
 
-## Preview
-Live demo: https://varun-singh-portfolio.vercel.app/
-
-## Featured Projects
-- **[Data Chaos Lab](https://data-chaos-lab.vercel.app/)** ([Repo](https://github.com/varuunnn216/data-chaos-lab)) — In-browser data-cleaning benchmark powered by Pyodide (WebAssembly), React, and TypeScript.
-- **[RAG Workbench](https://rag-eval-service.vercel.app/)** ([Repo](https://github.com/varuunnn216/rag-eval-service)) — FastAPI + pgvector hybrid RAG service with RRF, cross-encoder reranking, and a 72-question evaluation harness.
-- **[SDLC Agent Orchestrator](https://sdlc-ai-flow.vercel.app/)** ([Repo](https://github.com/varuunnn216/sdlc-agent-orchestrator)) — Human-in-the-loop coding agent using scoped MCP tools and Vitest verification.
-- **[Scientific Compound Data Explorer](https://scientific-dashboard-ui.vercel.app/)** ([Repo](https://github.com/varuunnn216/Scientific-Dashboard)) — Interactive D3.js + FastAPI + PostgreSQL scientific dashboard.
-
-## Author
-Varun Singh
-
-Full Stack Developer | AI & Automation Enthusiast
-
-Reach out: the.varun216@gmail.com
-
+- Email: the.varun216@gmail.com
+- LinkedIn: [linkedin.com/in/varuunnn216](https://linkedin.com/in/varuunnn216)
+- GitHub: [github.com/varuunnn216](https://github.com/varuunnn216)
 
 ## License
 

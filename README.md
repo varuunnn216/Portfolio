@@ -11,7 +11,7 @@ A single-page, prerendered React site with case-study style project cards, real 
 ## What's on the site
 
 - **Hero** — headline, focus areas and availability (open to Forward Deployed Engineer and AI Engineer roles: remote, Hyderabad, Bengaluru, Chennai).
-- **About** — 3+ years of full-stack experience; on Accenture's AI in SDLC team since Feb 2026.
+- **About** — a software developer at Accenture since February 2024; on its AI in SDLC team since Feb 2026.
 - **Featured projects** — each with live demo, repo, key metrics and planned improvements:
   - **[Data Chaos Lab](https://data-chaos-lab.vercel.app/)** ([repo](https://github.com/varuunnn216/data-chaos-lab)) — in-browser data-cleaning benchmark (Pyodide/WASM, pandas, React, TypeScript) scored on Cell Repair F1, collateral damage and idempotency.
   - **[RAG Workbench](https://rag-eval-service.vercel.app/)** ([repo](https://github.com/varuunnn216/rag-eval-service)) — FastAPI + pgvector hybrid RAG (dense + full-text with RRF), cross-encoder reranking, citations, abstention, and a 72-question eval harness.

@@ -5,15 +5,16 @@ export const SITE_URL =
 
 export const PROFILE = {
   name: "Varun Singh",
-  headline: "Software engineer building agentic AI systems",
-  subline: "RAG, MCP and tool-using agents. Python, TypeScript, React. Based in Hyderabad.",
+  headline: "AI engineer and full-stack developer building agents that ship production code",
+  subline:
+    "Agents, MCP and RAG, measured with evals. React, Angular, TypeScript and Python (FastAPI). Based in Hyderabad.",
   availability:
     "Open to Forward Deployed Engineer and AI Engineer roles (remote, Hyderabad, Bengaluru, Chennai).",
   about:
-    "Software engineer with 3+ years of experience in full-stack development. Since February 2026 I have worked on Accenture's AI in SDLC team building agent workflows, and outside work I build and measure RAG and agent systems end to end.",
+    "Software developer at Accenture since February 2024. On the AI in SDLC team I built the agentic orchestrator that takes an Azure DevOps story or bug to a pull request ready for review, now used daily by 60 to 70 developers. I work full stack in React, Angular, TypeScript and Python (FastAPI), and I measure the AI systems I build with evals.",
   email: "the.varun216@gmail.com",
   github: "https://github.com/varuunnn216",
-  linkedin: "https://linkedin.com/in/varuunnn216",
+  linkedin: "https://www.linkedin.com/in/varunn216",
 };
 
 export const FEATURED_PROJECTS = [
@@ -136,11 +137,13 @@ export const EXPERIENCE = [
     id: "accenture",
     company: "Accenture",
     location: "Hyderabad",
-    role: "Software Developer",
+    role: "Packaged App Development Analyst (Software Developer)",
     period: "Feb 2024 – Present",
     points: [
-      "On the AI in SDLC team since Feb 2026, building agent workflows that turn tickets into code changes using Claude Code, GitHub Copilot and an MCP server.",
-      "Before that, full-stack work on React, Node.js and Python applications.",
+      "AI in SDLC team (since Feb 2026): built an agentic orchestrator that takes an Azure DevOps story or bug to a pull request ready for review. It reads the requirement docs, fetches the APIs, changes frontend and backend services, writes and runs tests, commits, opens the PR and runs CI/CD.",
+      "Playwright is wired in so the agent checks its own changes in a real browser. Built on Claude Code, GitHub Copilot, an MCP server and the Azure CLI.",
+      "External client delivery: sole developer who migrated 4 .NET apps to React and took them to production, owning requirements and production support.",
+      "Fixed a regression from an Angular upgrade (standalone imports and version conflicts).",
     ],
     metrics: EXPERIENCE_METRICS.accenture,
   },
@@ -149,7 +152,7 @@ export const EXPERIENCE = [
 export const EDUCATION = {
   degree: "B.E. in Information Technology",
   institution: "Chaitanya Bharathi Institute of Technology",
-  year: "2023",
+  year: "2019 – 2023",
 };
 
 export const CERTIFICATIONS = [
@@ -163,46 +166,36 @@ export const SKILL_GROUPS = [
     items: [
       "AI agents",
       "MCP",
-      "tool use",
-      "multi-step workflows",
-      "RAG (hybrid retrieval,\u00A0reranking)",
+      "tool calling",
+      "RAG",
+      "reranking",
+      "LLM evaluation",
       "prompt engineering",
-      "LLM APIs",
-      "evaluation harnesses",
       "Claude Code",
       "GitHub Copilot",
     ],
   },
   {
-    group: "Languages and Backend",
-    items: [
-      "Python",
-      "TypeScript",
-      "JavaScript",
-      "SQL",
-      "FastAPI",
-      "Node.js",
-      "REST APIs",
-      "Python integration\u00A0scripts",
-      "Rust (Warp)",
-    ],
+    group: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "SQL"],
   },
   {
-    group: "Frontend",
-    items: ["React", "Angular", "Next.js", "Tailwind CSS", "D3.js", "HTML and CSS"],
+    group: "Frameworks and Libraries",
+    items: ["React", "Angular", "Next.js", "FastAPI", "Node.js", "pandas", "NumPy", "D3.js"],
   },
   {
-    group: "Data and Tools",
+    group: "Data, Testing and Delivery",
     items: [
       "PostgreSQL",
       "pgvector",
+      "Playwright",
+      "Vitest",
+      "pytest",
       "Docker",
-      "Git",
       "GitLab CI/CD",
       "Azure DevOps",
-      "Vitest",
-      "Playwright",
-      "Vercel",
+      "Azure CLI",
+      "Git",
     ],
   },
 ];

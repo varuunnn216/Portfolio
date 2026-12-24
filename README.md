@@ -81,7 +81,7 @@ Set `SITE_URL` to override the canonical URL used in meta tags, the OG image and
 ## Contact
 
 - Email: the.varun216@gmail.com
-- LinkedIn: [linkedin.com/in/varuunnn216](https://linkedin.com/in/varuunnn216)
+- LinkedIn: [linkedin.com/in/varunn216](https://www.linkedin.com/in/varunn216)
 - GitHub: [github.com/varuunnn216](https://github.com/varuunnn216)
 
 ## License

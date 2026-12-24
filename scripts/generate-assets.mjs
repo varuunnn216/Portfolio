@@ -41,7 +41,7 @@ const ogSvg = `
     Varun Singh
   </text>
   <text x="96" y="282" fill="#C9D6E8" font-family="Plus Jakarta Sans" font-size="34" font-weight="600" letter-spacing="-0.5">
-    Software engineer building agentic AI systems
+    AI engineer and full-stack developer
   </text>
   <text x="96" y="334" fill="#8FA3BF" font-family="Plus Jakarta Sans" font-size="24" font-weight="400">
     RAG, MCP and tool-using agents. Python, TypeScript, React.

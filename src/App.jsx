@@ -198,9 +198,9 @@ function Hero() {
 function About() {
   const facts = [
     { label: "Based in", value: "Hyderabad, India" },
-    { label: "Experience", value: "3+ years, full-stack" },
+    { label: "At Accenture", value: "Since Feb 2024, full stack" },
     { label: "Now", value: "AI in SDLC team, Accenture, since Feb 2026" },
-    { label: "Focus", value: "RAG, MCP and tool-using agents" },
+    { label: "Focus", value: "AI agents, MCP, RAG and evals" },
   ];
   return (
     <Section id="about" labelledBy="about-heading">

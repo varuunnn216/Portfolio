@@ -1,10 +1,11 @@
 /**
- * Optional verified metrics slot for Experience entries.
- * Add entries here once real, verified numbers exist (e.g. "Resolved X% of 15 eval tickets").
- * Nothing is rendered on the page until an array has non-empty strings.
+ * Verified metrics shown under an Experience entry. These match the Dec 2026 resume.
+ * Nothing is rendered for an entry whose array is empty.
  */
 export const EXPERIENCE_METRICS = {
   accenture: [
-    // Example: "Resolved X% of 15 eval tickets",
+    "About 60% less development time per ticket with the orchestrator",
+    "Used daily by 60 to 70 developers",
+    "4 .NET apps migrated to React and in production",
   ],
 };

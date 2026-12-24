@@ -25,7 +25,7 @@ A single-page, prerendered React site with case-study style project cards, real 
 
 - Single-page layout with anchor navigation and skip-to-content link
 - Dark / light theme toggle (remembers your choice, no flash on load)
-- Scroll-reveal and motion effects that respect `prefers-reduced-motion`
+- Slow contour-line background animation that switches off under `prefers-reduced-motion`
 - Inline architecture diagrams for the RAG and SDLC projects
 - Prerendered HTML (SSR at build time) for fast first paint and SEO
 - Auto-generated Open Graph image, favicons, `robots.txt` and `sitemap.xml`
@@ -35,8 +35,8 @@ A single-page, prerendered React site with case-study style project cards, real 
 ## Tech stack
 
 - **React 19** + **Vite 6**
-- **Tailwind CSS 3**
-- **OGL** (WebGL hero background), **lucide-react** icons
+- **Astryx** design system (`@astryxdesign/core`) with a custom Midnight + teal theme in `src/themes/midnight/`
+- **Hairline** isometric line figure in the hero
 - Plus Jakarta Sans + JetBrains Mono via Fontsource
 - **@resvg/resvg-js** for build-time OG image / favicon generation
 - **Playwright** smoke test
@@ -52,8 +52,9 @@ src/
 ├── data/
 │   ├── portfolio.js         # All site content: profile, projects, experience, skills
 │   └── experienceMetrics.js
-├── components/              # Hero background, diagrams, motion primitives
-└── index.css                # Tailwind + global styles
+├── components/              # Architecture diagrams
+├── themes/midnight/         # Astryx theme source and generated CSS
+└── app.css                  # Background animation and a few global styles
 scripts/
 ├── generate-assets.mjs      # OG image, favicons, robots.txt, sitemap.xml
 └── prerender.mjs            # Renders App to static HTML into dist/

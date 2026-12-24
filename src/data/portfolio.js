@@ -89,16 +89,15 @@ export const FEATURED_PROJECTS = [
     repoUrl: "https://github.com/varuunnn216/sdlc-agent-orchestrator",
     image: "/projects/sdlc-orchestrator.webp",
     imageAlt:
-      "SDLC Agent Orchestrator web interface showing ticket planning, MCP tool execution, and human approval steps",
+      "SDLC Agent Orchestrator landing page: the agent graph, each role's MCP tool allowlist and a recorded diff",
     summary:
-      "A human-in-the-loop agent that reads a ticket from a mock backlog, plans, edits a sample React app through scoped MCP tools, verifies with Vitest, and waits for my approval before anything is committed. Multi-provider LLM fallback with retries and quota handling.",
-    tech: ["TypeScript", "MCP", "React", "Vitest", "Node.js", "Multi-LLM Fallback"],
+      "Four agents (planner, coder, tester, reviewer) in a LangGraph workflow take a ticket from a sample shop's backlog, change the code only through an MCP server I wrote, run Vitest, and wait for my approval before any commit or PR.",
+    tech: ["Python", "LangGraph", "MCP", "FastAPI", "React", "Astryx", "Vitest"],
     evalLabel: null,
     metrics: [],
     improvements: [
-      "Run full held-out evaluation benchmarks across fallback providers to establish baseline pass rates and token budgets.",
-      "Add isolated per-ticket branch sandboxing with automatic rollback on failing Vitest suites.",
-      "Surface inline multi-file diff previews before human approval.",
+      "Finish the 15-case eval on the multi-agent workflow and publish pass rate, tool calls and tokens per case (2 of 15 run so far).",
+      "Make the coder's handoff to the tester count only re-reads of files it edited, so multi-file changes are not cut short.",
     ],
   },
 ];

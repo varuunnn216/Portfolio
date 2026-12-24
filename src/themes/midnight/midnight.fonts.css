@@ -1,0 +1,5 @@
+/* Fonts for the midnight theme: Plus Jakarta Sans for text, JetBrains Mono for code. */
+@import '@fontsource/plus-jakarta-sans/latin-400.css';
+@import '@fontsource/plus-jakarta-sans/latin-500.css';
+@import '@fontsource/plus-jakarta-sans/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';

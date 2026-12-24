@@ -187,7 +187,7 @@ function CountUp({ value }) {
         observer.disconnect();
         const startedAt = performance.now();
         const tick = (now) => {
-          const progress = Math.min(1, (now - startedAt) / 1100);
+          const progress = Math.min(1, Math.max(0, (now - startedAt) / 1100));
           setShown(format(end * (1 - Math.pow(1 - progress, 3))));
           if (progress < 1) frame = requestAnimationFrame(tick);
           else setShown(value);

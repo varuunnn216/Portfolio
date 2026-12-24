@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · redesign of Varun Singh's portfolio · system: Astryx 0.7 (locked, theme midnight extends neutral, dark by default) · genre: editorial · job: get in touch about AI Engineer and FDE roles · signature: real evaluation numbers set in violet beside each live project · hero: split, name and one sentence left, animated agent pipeline right · nav: Astryx TopNav, name, four section links, theme switch · footer: one line, the contact links again */
+/* Hallmark · v2.0.0 · redesign of Varun Singh's portfolio · system: Astryx 0.7 (locked, theme midnight extends neutral, dark by default) · genre: editorial · job: get in touch about AI Engineer and FDE roles · signature: real evaluation numbers set in violet beside each live project · hero: split, name and one sentence left, a turning point cloud right that morphs on click · nav: Astryx TopNav, name, four section links, theme switch · footer: one line, the contact links again */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: H, the hero is a name and a sentence; the Hairline hub carries it, and the live project screenshots start one scroll down */
 /* Hallmark · waive 26b · every control is an Astryx Button, Link, Collapsible or SegmentedControl · Astryx draws their disabled states; this file adds a press scale and a ripple on buttons */
 /* Hallmark · waive 44c · the hero stops short of the fold on purpose · Varun asked for less empty space, so the projects start just below the hero */
@@ -48,170 +48,57 @@ html {
   outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
 }
 
-/* Hero figure: the agent pipeline. Neutral lines and boxes, violet for whatever is active. */
+/* Hero figure: a turning cloud of points in violet fading to pink, drawn on a canvas. */
 .hero-figure {
   width: 100%;
   max-width: 520px;
   justify-self: center;
 }
 
-.pipeline {
+.hero-field {
+  --field-alt: #f472b6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-theme='light'] .hero-field {
+  --field-alt: #db2777;
+}
+
+.hero-field-canvas {
   display: block;
   width: 100%;
-  height: auto;
-  overflow: visible;
+  aspect-ratio: 1 / 1;
+  max-height: 460px;
+  cursor: pointer;
+  touch-action: pan-y;
 }
 
-.pipeline text {
+.hero-field-hint {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text-secondary);
   font-family: var(--font-family-code);
   font-size: 13px;
+  cursor: pointer;
 }
 
-.pipeline-mcp rect {
-  fill: var(--color-accent-muted);
-  stroke: color-mix(in srgb, var(--color-accent) 45%, transparent);
-  stroke-width: 1.25;
+.hero-field-hint:hover {
+  color: var(--color-text-primary);
 }
 
-.pipeline-mcp-title {
-  fill: var(--color-text-primary);
-  font-weight: 500;
+.hero-field-hint:focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: 2px;
 }
 
-.pipeline-mcp-tools {
-  fill: var(--color-text-secondary);
-  font-size: 11px;
-}
-
-.pipeline-calls path,
-.pipeline-retry {
-  fill: none;
-  stroke: color-mix(in srgb, var(--color-accent) 55%, transparent);
-  stroke-width: 1.25;
-  stroke-dasharray: 3 6;
-  animation: pipeline-flow 1.6s linear infinite;
-}
-
-.pipeline-retry {
-  stroke: var(--color-text-secondary);
-  opacity: 0.7;
-  animation-direction: reverse;
-}
-
-.pipeline-retry-label {
-  fill: var(--color-text-secondary);
-  font-size: 11px;
-}
-
-.pipeline-route,
-.pipeline-trail {
-  fill: none;
-  stroke-width: 1.5;
-}
-
-.pipeline-route {
-  stroke: var(--color-border-emphasized);
-}
-
-.pipeline-trail {
-  stroke: var(--color-accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 780 780;
-  stroke-dashoffset: 780;
-  animation: pipeline-trail 8s linear infinite;
-}
-
-.pipeline-pulse {
-  fill: var(--color-accent);
-  filter: drop-shadow(0 0 6px var(--color-accent));
-  offset-path: path('M70 150 H400 V270 H70');
-  offset-rotate: 0deg;
-  animation: pipeline-pulse 8s linear infinite;
-}
-
-@supports not (offset-path: path('M0 0')) {
-  .pipeline-pulse {
-    display: none;
-  }
-}
-
-.pipeline-node-base {
-  fill: var(--color-background-card);
-  stroke: var(--color-border-emphasized);
-  stroke-width: 1.25;
-}
-
-.pipeline-node-lit {
-  fill: var(--color-accent-muted);
-  stroke: var(--color-accent);
-  stroke-width: 1.5;
-  opacity: 0;
-  animation: pipeline-lit 8s linear infinite;
-}
-
-.pipeline-node text {
-  fill: var(--color-text-secondary);
-  animation: pipeline-label 8s linear infinite;
-}
-
-@keyframes pipeline-flow {
-  to {
-    stroke-dashoffset: -18;
-  }
-}
-
-@keyframes pipeline-trail {
-  0% {
-    stroke-dashoffset: 780;
-    opacity: 1;
-  }
-  85% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-}
-
-@keyframes pipeline-pulse {
-  0% {
-    offset-distance: 0%;
-    opacity: 1;
-  }
-  85% {
-    offset-distance: 100%;
-    opacity: 1;
-  }
-  86%,
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-}
-
-@keyframes pipeline-lit {
-  0%,
-  16% {
-    opacity: 1;
-  }
-  30%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes pipeline-label {
-  0%,
-  16% {
-    fill: var(--color-text-primary);
-  }
-  30%,
-  100% {
-    fill: var(--color-text-secondary);
-  }
+.hero-field-shape {
+  color: var(--color-text-accent);
 }
 
 /* Project screenshots fill their card edge to edge. */
@@ -442,17 +329,8 @@ html {
   .scroll-progress,
   .hero-intro > *,
   .hero-figure,
-  .press-ripple,
-  .pipeline-calls path,
-  .pipeline-retry,
-  .pipeline-trail,
-  .pipeline-node-lit,
-  .pipeline-node text {
+  .press-ripple {
     animation: none;
-  }
-
-  .pipeline-pulse {
-    display: none;
   }
 
   .reveal,

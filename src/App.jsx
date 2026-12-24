@@ -22,7 +22,7 @@ import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
 import { VStack } from "@astryxdesign/core/VStack";
 import { themes, defaultThemeSlug } from "./astryx-themes";
 import { RagDiagram, SdlcDiagram } from "./components/ArchitectureDiagrams";
-import { HeroPipeline } from "./components/HeroPipeline";
+import { HeroField } from "./components/HeroField";
 import {
   CERTIFICATIONS,
   COMPACT_PROJECTS,
@@ -277,7 +277,7 @@ function Hero() {
           </HStack>
         </VStack>
         <div className="hero-figure">
-          <HeroPipeline />
+          <HeroField />
         </div>
       </Grid>
     </VStack>

@@ -90,7 +90,7 @@ export const FEATURED_PROJECTS = [
     repoUrl: "https://github.com/varuunnn216/sdlc-agent-orchestrator",
     image: "/projects/sdlc-orchestrator.webp",
     imageAlt:
-      "SDLC Agent Orchestrator landing page: the agent graph, each role's MCP tool allowlist and a recorded diff",
+      "SDLC Agent Orchestrator: the MCP server's nine tools with their rules, and the recorded diff from a BUG-1 run",
     summary:
       "Four agents (planner, coder, tester, reviewer) in a LangGraph workflow take a ticket from a sample shop's backlog, change the code only through an MCP server I wrote, run Vitest, and wait for my approval before any commit or PR.",
     tech: ["Python", "LangGraph", "MCP", "FastAPI", "React", "Astryx", "Vitest"],
@@ -139,13 +139,27 @@ export const EXPERIENCE = [
     location: "Hyderabad",
     role: "Packaged App Development Analyst (Software Developer)",
     period: "Feb 2024 – Present",
-    points: [
-      "AI in SDLC team (since Feb 2026): built an agentic orchestrator that takes an Azure DevOps story or bug to a pull request ready for review. It reads the requirement docs, fetches the APIs, changes frontend and backend services, writes and runs tests, commits, opens the PR and runs CI/CD.",
-      "Playwright is wired in so the agent checks its own changes in a real browser. Built on Claude Code, GitHub Copilot, an MCP server and the Azure CLI.",
-      "External client delivery: sole developer who migrated 4 .NET apps to React and took them to production, owning requirements and production support.",
-      "Fixed a regression from an Angular upgrade (standalone imports and version conflicts).",
+    highlights: EXPERIENCE_METRICS.accenture,
+    groups: [
+      {
+        title: "AI in SDLC team",
+        period: "Since Feb 2026",
+        points: [
+          "Built an agentic orchestrator that takes an Azure DevOps story or bug to a pull request ready for review.",
+          "It reads the requirement docs, fetches the APIs, changes frontend and backend services, writes and runs tests, commits, opens the PR and runs CI/CD.",
+          "Playwright lets the agent check its own changes in a real browser. Built on Claude Code, GitHub Copilot, an MCP server and the Azure CLI.",
+        ],
+      },
+      {
+        title: "External client delivery",
+        period: null,
+        points: [
+          "Sole developer who migrated 4 .NET apps to React and took them to production.",
+          "Owned requirements and production support for those apps.",
+          "Fixed a regression from an Angular upgrade (standalone imports and version conflicts).",
+        ],
+      },
     ],
-    metrics: EXPERIENCE_METRICS.accenture,
   },
 ];
 

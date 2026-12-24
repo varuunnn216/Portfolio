@@ -3,6 +3,7 @@
 All notable documentation and repository updates to `Portfolio` are documented in this file.
 
 ## Unreleased
+- Rebuilt the Experience section (role header, three figure tiles, two grouped columns), switched to Space Grotesk, IBM Plex Sans and IBM Plex Mono, replaced the SDLC Agent Orchestrator image with its MCP server and recorded diff, and added scroll reveals, count-up figures, a scroll progress bar and button press ripples (all off under reduced motion).
 - Aligned the site with the Dec 2026 resume: headline, About, Accenture title and achievements (orchestrator impact, .NET to React migration), skills, education dates, and the working LinkedIn link.
 - Redesigned the site on the Astryx design system with a Midnight + teal theme, a Hairline hero figure and a contour-line background animation; removed Tailwind, OGL and lucide-react, and refreshed the SDLC Agent Orchestrator entry and screenshot.
 - Added **Data Chaos Lab** (`https://data-chaos-lab.vercel.app`) to `FEATURED_PROJECTS` with preview artwork, frozen v1 benchmark metrics, and updated `README.md`.

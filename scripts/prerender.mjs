@@ -19,15 +19,15 @@ if (!entryFile) {
 const { render } = await import(pathToFileURL(path.join(ssrDir, entryFile)).href);
 const appHtml = render("/");
 
-// Preload primary Plus Jakarta Sans latin woff2 fonts
+// Preload the body and heading latin woff2 fonts
 const assetsDir = path.join(distDir, "assets");
 const fontPreloads = fs
   .readdirSync(assetsDir)
   .filter(
     (file) =>
       file.endsWith(".woff2") &&
-      (file.startsWith("plus-jakarta-sans-latin-400-normal-") ||
-        file.startsWith("plus-jakarta-sans-latin-700-normal-"))
+      (file.startsWith("ibm-plex-sans-latin-400-normal-") ||
+        file.startsWith("space-grotesk-latin-700-normal-"))
   )
   .map(
     (file) =>

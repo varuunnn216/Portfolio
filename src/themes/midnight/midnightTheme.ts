@@ -10,15 +10,15 @@ export const midnightTheme = defineTheme({
   name: 'midnight',
   extends: neutralTheme,
   typography: {
-    body: { family: 'Plus Jakarta Sans', fallbacks: 'ui-sans-serif, system-ui, sans-serif' },
+    body: { family: 'IBM Plex Sans', fallbacks: 'ui-sans-serif, system-ui, sans-serif' },
     heading: {
-      family: 'Plus Jakarta Sans',
+      family: 'Space Grotesk',
       fallbacks: 'ui-sans-serif, system-ui, sans-serif',
     },
   },
   tokens: {
     '--font-family-code':
-      "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
 
     '--color-background-body': ['#F5F7FA', '#0B1220'],
     '--color-background-surface': ['#FFFFFF', '#111A2E'],

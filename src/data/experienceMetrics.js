@@ -1,11 +1,11 @@
 /**
- * Verified metrics shown under an Experience entry. These match the Dec 2026 resume.
+ * Headline figures for each Experience entry, as stated on the Dec 2026 resume.
  * Nothing is rendered for an entry whose array is empty.
  */
 export const EXPERIENCE_METRICS = {
   accenture: [
-    "About 60% less development time per ticket with the orchestrator",
-    "Used daily by 60 to 70 developers",
-    "4 .NET apps migrated to React and in production",
+    { value: "~60%", label: "less development time per ticket with the orchestrator" },
+    { value: "60–70", label: "developers use the orchestrator daily" },
+    { value: "4", label: ".NET apps moved to React and into production" },
   ],
 };

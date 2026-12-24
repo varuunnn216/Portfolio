@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Hub } from "@lucasmarkes/hairline/react";
 import { AppShell } from "@astryxdesign/core/AppShell";
 import { Button } from "@astryxdesign/core/Button";
@@ -110,9 +110,104 @@ function prefersReducedMotion() {
   }
 }
 
+/**
+ * Fades sections in as they scroll into view. Content is visible in the prerendered HTML;
+ * only elements still below the fold are hidden, and only once this runs.
+ */
+function useScrollReveal() {
+  useEffect(() => {
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }),
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    document.querySelectorAll(".reveal, .reveal-stagger").forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.95) el.classList.add("is-visible");
+      else observer.observe(el);
+    });
+    document.documentElement.classList.add("reveal-ready");
+    return () => observer.disconnect();
+  }, []);
+}
+
+/** A ripple from the press point on every button, removed when its animation ends. */
+function usePressRipple() {
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+    const onDown = (event) => {
+      const button = event.target.closest?.(".astryx-button");
+      if (!button) return;
+      const box = button.getBoundingClientRect();
+      const size = Math.max(box.width, box.height) * 2;
+      const ripple = document.createElement("span");
+      ripple.className = "press-ripple";
+      ripple.setAttribute("aria-hidden", "true");
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - box.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - box.top - size / 2}px`;
+      button.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, []);
+}
+
+const NUMBER_PATTERN = /^(\D*)(\d+(?:\.\d+)?)(\D*)$/;
+
+/**
+ * Counts a figure up from zero the first time it scrolls into view. Renders the final value
+ * on the server and for anything already on screen, so nothing jumps on load.
+ */
+function CountUp({ value }) {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    const match = NUMBER_PATTERN.exec(value);
+    const el = ref.current;
+    if (!match || !el || prefersReducedMotion() || !("IntersectionObserver" in window)) {
+      return undefined;
+    }
+    if (el.getBoundingClientRect().top < window.innerHeight) return undefined;
+    const [, prefix, digits, suffix] = match;
+    const end = parseFloat(digits);
+    const decimals = (digits.split(".")[1] || "").length;
+    const format = (n) => `${prefix}${n.toFixed(decimals)}${suffix}`;
+    let frame = 0;
+    setShown(format(0));
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const startedAt = performance.now();
+        const tick = (now) => {
+          const progress = Math.min(1, (now - startedAt) / 1100);
+          setShown(format(end * (1 - Math.pow(1 - progress, 3))));
+          if (progress < 1) frame = requestAnimationFrame(tick);
+          else setShown(value);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+  return <span ref={ref}>{shown}</span>;
+}
+
 function SectionHead({ id, title, intro }) {
   return (
-    <VStack gap={2} maxWidth={680}>
+    <VStack gap={2} maxWidth={680} className="reveal section-head">
       <Heading level={2} type="display-3" id={id}>
         {title}
       </Heading>
@@ -151,7 +246,7 @@ function Hero() {
       paddingBlockEnd={4}
     >
       <Grid columns={{ minWidth: 340, max: 2 }} gap={10} align="center">
-        <VStack gap={5} hAlign="start">
+        <VStack gap={5} hAlign="start" className="hero-intro">
           <VStack gap={3}>
             <Heading level={1} type="display-1" id="hero-heading">
               {PROFILE.name}
@@ -204,9 +299,14 @@ function About() {
   ];
   return (
     <Section id="about" labelledBy="about-heading">
-      <Grid columns={{ minWidth: 320, max: 2 }} gap={10}>
+      <Grid columns={{ minWidth: 320, max: 2 }} gap={10} align="start">
         <SectionHead id="about-heading" title="About" intro={PROFILE.about} />
-        <Grid columns={{ minWidth: 200, max: 2 }} columnGap={6} rowGap={5}>
+        <Grid
+          columns={{ minWidth: 200, max: 2 }}
+          columnGap={6}
+          rowGap={5}
+          className="reveal-stagger"
+        >
           {facts.map((f) => (
             <VStack key={f.label} gap={1}>
               <Text type="supporting" color="secondary">
@@ -248,7 +348,7 @@ function FeaturedProject({ project, isFirst }) {
   const Diagram = DIAGRAMS[project.id];
   return (
     <VStack as="article" gap={5} aria-labelledby={`${project.id}-title`}>
-      <Grid columns={{ minWidth: 340, max: 2 }} gap={8} align="start">
+      <Grid columns={{ minWidth: 340, max: 2 }} gap={8} align="start" className="reveal">
         <Screenshot
           src={project.image}
           alt={project.imageAlt}
@@ -300,11 +400,16 @@ function FeaturedProject({ project, isFirst }) {
           <Text type="supporting" color="secondary" textWrap="pretty">
             {project.evalLabel}
           </Text>
-          <Grid columns={{ minWidth: 150, max: 6 }} columnGap={6} rowGap={4}>
+          <Grid
+            columns={{ minWidth: 150, max: 6 }}
+            columnGap={6}
+            rowGap={4}
+            className="reveal-stagger"
+          >
             {project.metrics.map((m) => (
               <VStack key={m.label} gap={0.5}>
                 <Text size="xl" weight="bold" color="accent" hasTabularNumbers>
-                  {formatMetric(m)}
+                  <CountUp value={formatMetric(m)} />
                 </Text>
                 <Text type="supporting">{m.label}</Text>
                 {m.note && (
@@ -356,7 +461,7 @@ function Projects() {
 
       <VStack gap={5} paddingBlockStart={4}>
         <Heading level={3}>Other projects</Heading>
-        <Grid columns={{ minWidth: 340, max: 2 }} gap={8} align="center">
+        <Grid columns={{ minWidth: 340, max: 2 }} gap={8} align="center" className="reveal">
           <Screenshot
             src={SCIENTIFIC_PROJECT.image}
             alt={SCIENTIFIC_PROJECT.imageAlt}
@@ -411,37 +516,56 @@ function Experience() {
     <Section id="experience" labelledBy="experience-heading">
       <SectionHead id="experience-heading" title="Experience and education" />
       {EXPERIENCE.map((job) => (
-        <Grid key={job.id} columns={{ minWidth: 260, max: 2 }} gap={6}>
-          <VStack gap={1}>
-            <Heading level={3}>{job.role}</Heading>
-            <Text color="secondary">
-              {job.company}, {job.location}
-            </Text>
-            <Text type="supporting" color="secondary" hasTabularNumbers>
+        <VStack key={job.id} gap={6} className="reveal">
+          <HStack gap={4} wrap="wrap" hAlign="between" vAlign="end">
+            <VStack gap={1}>
+              <Heading level={3}>{job.role}</Heading>
+              <Text color="secondary">
+                {job.company}, {job.location}
+              </Text>
+            </VStack>
+            <Text color="secondary" hasTabularNumbers>
               {job.period}
             </Text>
-          </VStack>
-          <VStack gap={2}>
-            <List listStyle="disc" density="compact">
-              {job.points.map((point) => (
-                <ListItem
-                  key={point}
-                  label={<Text textWrap="pretty">{point}</Text>}
-                />
+          </HStack>
+          {job.highlights?.length > 0 && (
+            <Grid columns={{ minWidth: 200, max: 3 }} gap={4} className="reveal-stagger">
+              {job.highlights.map((h) => (
+                <div key={h.label} className="stat-tile">
+                  <VStack gap={1}>
+                    <Text type="display-3" color="accent" hasTabularNumbers>
+                      <CountUp value={h.value} />
+                    </Text>
+                    <Text color="secondary" textWrap="pretty">
+                      {h.label}
+                    </Text>
+                  </VStack>
+                </div>
               ))}
-            </List>
-            {job.metrics?.filter(Boolean).length > 0 && (
-              <HStack gap={4} wrap="wrap">
-                {job.metrics.filter(Boolean).map((m) => (
-                  <Text key={m} color="accent" weight="medium">
-                    {m}
-                  </Text>
-                ))}
-              </HStack>
-            )}
-          </VStack>
-        </Grid>
+            </Grid>
+          )}
+          <Grid columns={{ minWidth: 300, max: 2 }} gap={8}>
+            {job.groups.map((g) => (
+              <VStack key={g.title} gap={3}>
+                <HStack gap={2} wrap="wrap" vAlign="center">
+                  <Heading level={4}>{g.title}</Heading>
+                  {g.period && (
+                    <Text type="supporting" color="secondary" hasTabularNumbers>
+                      {g.period}
+                    </Text>
+                  )}
+                </HStack>
+                <List listStyle="disc" density="compact">
+                  {g.points.map((point) => (
+                    <ListItem key={point} label={<Text textWrap="pretty">{point}</Text>} />
+                  ))}
+                </List>
+              </VStack>
+            ))}
+          </Grid>
+        </VStack>
       ))}
+      <Divider />
       <Grid columns={{ minWidth: 260, max: 2 }} gap={6}>
         <VStack gap={2}>
           <Heading level={4}>Education</Heading>
@@ -475,7 +599,12 @@ function Skills() {
   return (
     <Section id="skills" labelledBy="skills-heading">
       <SectionHead id="skills-heading" title="Skills" />
-      <Grid columns={{ minWidth: 220, max: 4 }} columnGap={8} rowGap={6}>
+      <Grid
+        columns={{ minWidth: 220, max: 4 }}
+        columnGap={8}
+        rowGap={6}
+        className="reveal-stagger"
+      >
         {SKILL_GROUPS.map((g) => (
           <VStack key={g.group} gap={2}>
             <Heading level={4}>{g.group}</Heading>
@@ -485,7 +614,7 @@ function Skills() {
           </VStack>
         ))}
       </Grid>
-      <VStack gap={2}>
+      <VStack gap={2} className="reveal">
         <Heading level={4}>Delivery</Heading>
         <Text color="secondary" textWrap="pretty">
           {DELIVERY_SKILLS.join(", ")}
@@ -498,7 +627,7 @@ function Skills() {
 function Contact() {
   return (
     <Section id="contact" labelledBy="contact-heading">
-      <Grid columns={{ minWidth: 320, max: 2 }} gap={8} align="center">
+      <Grid columns={{ minWidth: 320, max: 2 }} gap={8} align="center" className="reveal">
         <SectionHead
           id="contact-heading"
           title="Get in touch"
@@ -534,10 +663,13 @@ function Contact() {
 export default function App() {
   const active = useActiveSection();
   const [mode, setMode] = useThemeMode();
+  useScrollReveal();
+  usePressRipple();
 
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={mode}>
       <span className="site-backdrop" aria-hidden="true" />
+      <span className="scroll-progress" aria-hidden="true" />
       <a href="#main" className="skip-link">
         Skip to content
       </a>

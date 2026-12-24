@@ -25,7 +25,7 @@ A single-page, prerendered React site with case-study style project cards, real 
 
 - Single-page layout with anchor navigation and skip-to-content link
 - Dark / light theme toggle (remembers your choice, no flash on load)
-- Slow contour-line background animation that switches off under `prefers-reduced-motion`
+- Slow contour-line background, scroll reveals and press feedback, all off under `prefers-reduced-motion`
 - Inline architecture diagrams for the RAG and SDLC projects
 - Prerendered HTML (SSR at build time) for fast first paint and SEO
 - Auto-generated Open Graph image, favicons, `robots.txt` and `sitemap.xml`
@@ -37,7 +37,7 @@ A single-page, prerendered React site with case-study style project cards, real 
 - **React 19** + **Vite 6**
 - **Astryx** design system (`@astryxdesign/core`) with a custom Midnight + teal theme in `src/themes/midnight/`
 - **Hairline** isometric line figure in the hero
-- Plus Jakarta Sans + JetBrains Mono via Fontsource
+- Space Grotesk, IBM Plex Sans and IBM Plex Mono via Fontsource
 - **@resvg/resvg-js** for build-time OG image / favicon generation
 - **Playwright** smoke test
 - Deployed on **Vercel**

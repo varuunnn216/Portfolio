@@ -92,9 +92,9 @@ export const midnightTheme = {
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
-    "--font-family-heading": "\"Plus Jakarta Sans\", ui-sans-serif, system-ui, sans-serif",
-    "--font-family-code": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "--font-family-body": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+    "--font-family-heading": "\"Space Grotesk\", ui-sans-serif, system-ui, sans-serif",
+    "--font-family-code": "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
     "--color-syntax-comment": "light-dark(#525252, #b9b9b9)",
@@ -630,11 +630,11 @@ export const midnightTheme = {
         "ratio": 1.2
       },
       "body": {
-        "family": "Plus Jakarta Sans",
+        "family": "IBM Plex Sans",
         "fallbacks": "ui-sans-serif, system-ui, sans-serif"
       },
       "heading": {
-        "family": "Plus Jakarta Sans",
+        "family": "Space Grotesk",
         "fallbacks": "ui-sans-serif, system-ui, sans-serif",
         "weights": {
           "3": "bold",

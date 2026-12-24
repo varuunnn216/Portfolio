@@ -2,8 +2,8 @@ import { defineTheme } from '@astryxdesign/core/theme';
 import { neutralTheme } from '@astryxdesign/theme-neutral';
 
 /**
- * Midnight: deep navy surfaces with one teal accent, dark by default with a light mode.
- * Teal marks links, the primary action and the numbers that matter; everything else is
+ * Midnight: deep navy surfaces with one electric violet accent, dark by default with a light mode.
+ * Violet marks links, the primary action and the numbers that matter; everything else is
  * navy-tinted neutral. Each colour is [light, dark].
  */
 export const midnightTheme = defineTheme({
@@ -26,11 +26,11 @@ export const midnightTheme = defineTheme({
     '--color-background-popover': ['#FFFFFF', '#111A2E'],
     '--color-background-muted': ['#EEF2F7', '#0E1626'],
 
-    '--color-accent': ['#0F766E', '#2DD4BF'],
-    '--color-accent-muted': ['#0F766E14', '#2DD4BF1F'],
-    '--color-on-accent': ['#FFFFFF', '#04211D'],
-    '--color-text-accent': ['#0F766E', '#5EEAD4'],
-    '--color-icon-accent': ['#0F766E', '#5EEAD4'],
+    '--color-accent': ['#6D28D9', '#A78BFA'],
+    '--color-accent-muted': ['#6D28D914', '#A78BFA24'],
+    '--color-on-accent': ['#FFFFFF', '#1A0B3D'],
+    '--color-text-accent': ['#6D28D9', '#C4B5FD'],
+    '--color-icon-accent': ['#6D28D9', '#C4B5FD'],
 
     '--color-text-primary': ['#0B1220', '#E6EDF7'],
     '--color-text-secondary': ['#4A5A70', '#8FA3BF'],

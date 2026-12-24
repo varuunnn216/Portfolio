@@ -35,8 +35,8 @@ A single-page, prerendered React site with case-study style project cards, real 
 ## Tech stack
 
 - **React 19** + **Vite 6**
-- **Astryx** design system (`@astryxdesign/core`) with a custom Midnight + teal theme in `src/themes/midnight/`
-- **Hairline** isometric line figure in the hero
+- **Astryx** design system (`@astryxdesign/core`) with a custom Midnight + violet theme in `src/themes/midnight/`
+- Animated agent-pipeline figure in the hero (plain SVG and CSS)
 - Space Grotesk, IBM Plex Sans and IBM Plex Mono via Fontsource
 - **@resvg/resvg-js** for build-time OG image / favicon generation
 - **Playwright** smoke test

@@ -28,7 +28,7 @@ const ogSvg = `
   <rect x="48" y="48" width="1104" height="534" rx="20" fill="#111A2E" stroke="#2A3A57" stroke-width="2" />
 
   <!-- Top bar -->
-  <circle cx="96" cy="100" r="6" fill="#2DD4BF" />
+  <circle cx="96" cy="100" r="6" fill="#A78BFA" />
   <text x="116" y="106" fill="#8FA3BF" font-family="IBM Plex Mono" font-size="18" font-weight="400">
     ${siteHost}
   </text>

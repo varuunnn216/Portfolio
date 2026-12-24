@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Hub } from "@lucasmarkes/hairline/react";
 import { AppShell } from "@astryxdesign/core/AppShell";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
@@ -23,6 +22,7 @@ import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
 import { VStack } from "@astryxdesign/core/VStack";
 import { themes, defaultThemeSlug } from "./astryx-themes";
 import { RagDiagram, SdlcDiagram } from "./components/ArchitectureDiagrams";
+import { HeroPipeline } from "./components/HeroPipeline";
 import {
   CERTIFICATIONS,
   COMPACT_PROJECTS,
@@ -236,8 +236,6 @@ function Section({ id, labelledBy, children }) {
 }
 
 function Hero() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  useEffect(() => setIsPlaying(!prefersReducedMotion()), []);
   return (
     <VStack
       as="section"
@@ -278,13 +276,9 @@ function Hero() {
             </Text>
           </HStack>
         </VStack>
-        <VStack className="hero-figure">
-          <Hub
-            play={isPlaying}
-            intensity={0.55}
-            aria-label="A hub with eight tiles on dashed links; the tile under the pointer rises and its link turns solid, like an agent calling one of its tools"
-          />
-        </VStack>
+        <div className="hero-figure">
+          <HeroPipeline />
+        </div>
       </Grid>
     </VStack>
   );

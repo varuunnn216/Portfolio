@@ -26,8 +26,8 @@ const fontPreloads = fs
   .filter(
     (file) =>
       file.endsWith(".woff2") &&
-      (file.startsWith("ibm-plex-sans-latin-400-normal-") ||
-        file.startsWith("space-grotesk-latin-700-normal-"))
+      (file.startsWith("onest-latin-400-normal-") ||
+        file.startsWith("unbounded-latin-700-normal-"))
   )
   .map(
     (file) =>

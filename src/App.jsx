@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppShell } from "@astryxdesign/core/AppShell";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
@@ -245,9 +245,19 @@ function Hero() {
     >
       <Grid columns={{ minWidth: 340, max: 2 }} gap={10} align="center">
         <VStack gap={5} hAlign="start" className="hero-intro">
-          <VStack gap={3}>
+          <VStack gap={4}>
             <Heading level={1} type="display-1" id="hero-heading">
-              {PROFILE.name}
+              {PROFILE.name.split(" ").map((part, i) => (
+                <Fragment key={part}>
+                  {i > 0 && (
+                    <>
+                      {" "}
+                      <br />
+                    </>
+                  )}
+                  {part}
+                </Fragment>
+              ))}
             </Heading>
             <Text type="large" weight="normal" textWrap="balance">
               {PROFILE.headline}.
@@ -338,6 +348,31 @@ function Screenshot({ src, alt, domain, isFirst = false }) {
   );
 }
 
+/** The one set of project buttons, so every project links out the same way. */
+function ProjectLinks({ liveUrl, repoUrl }) {
+  return (
+    <HStack gap={3} wrap="wrap">
+      {liveUrl && (
+        <Button
+          label="Live demo"
+          variant="primary"
+          size="lg"
+          href={liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        />
+      )}
+      <Button
+        label="Code"
+        size="lg"
+        href={repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      />
+    </HStack>
+  );
+}
+
 function FeaturedProject({ project, isFirst }) {
   const Diagram = DIAGRAMS[project.id];
   return (
@@ -369,23 +404,7 @@ function FeaturedProject({ project, isFirst }) {
               </Code>
             ))}
           </HStack>
-          <HStack gap={3} wrap="wrap">
-            <Button
-              label="Live demo"
-              variant="primary"
-              size="lg"
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            />
-            <Button
-              label="Code"
-              size="lg"
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            />
-          </HStack>
+          <ProjectLinks liveUrl={project.liveUrl} repoUrl={project.repoUrl} />
         </VStack>
       </Grid>
 
@@ -471,32 +490,24 @@ function Projects() {
                 </Code>
               ))}
             </HStack>
-            <HStack gap={4}>
-              <Link href={SCIENTIFIC_PROJECT.liveUrl} isExternalLink>
-                Live demo
-              </Link>
-              <Link href={SCIENTIFIC_PROJECT.repoUrl} isExternalLink>
-                Code
-              </Link>
-            </HStack>
+            <ProjectLinks
+              liveUrl={SCIENTIFIC_PROJECT.liveUrl}
+              repoUrl={SCIENTIFIC_PROJECT.repoUrl}
+            />
           </VStack>
         </Grid>
         <List hasDividers edge="flush">
           {COMPACT_PROJECTS.map((p) => (
             <ListItem
               key={p.title}
-              align="first-line"
+              align="center"
               label={<Text weight="medium">{p.title}</Text>}
               description={
                 <Text type="supporting" color="secondary">
                   {p.description} {p.tech.join(", ")}.
                 </Text>
               }
-              endContent={
-                <Link href={p.repoUrl} isExternalLink>
-                  Code
-                </Link>
-              }
+              endContent={<ProjectLinks repoUrl={p.repoUrl} />}
             />
           ))}
         </List>

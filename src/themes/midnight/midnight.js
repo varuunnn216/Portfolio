@@ -64,13 +64,13 @@ export const midnightTheme = {
     "--text-supporting-size": "var(--font-size-sm)",
     "--text-supporting-weight": "var(--font-weight-normal)",
     "--text-supporting-leading": "1.6667",
-    "--text-display-1-size": "clamp(2.5rem, 1.6rem + 2.6vw, 3.5rem)",
+    "--text-display-1-size": "clamp(3.25rem, 2rem + 5vw, 6rem)",
     "--text-display-1-weight": "700",
-    "--text-display-1-leading": "1.05",
+    "--text-display-1-leading": "0.98",
     "--text-display-2-size": "var(--font-size-4xl)",
     "--text-display-2-weight": "var(--font-weight-normal)",
     "--text-display-2-leading": "1.2571",
-    "--text-display-3-size": "clamp(1.75rem, 1.2rem + 1.3vw, 2.5rem)",
+    "--text-display-3-size": "clamp(1.5rem, 1.05rem + 1.4vw, 2.375rem)",
     "--text-display-3-weight": "700",
     "--text-display-3-leading": "1.15",
     "--duration-fast-min": "95ms",
@@ -92,9 +92,9 @@ export const midnightTheme = {
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
-    "--font-family-heading": "\"Space Grotesk\", ui-sans-serif, system-ui, sans-serif",
-    "--font-family-code": "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "--font-family-body": "Onest, ui-sans-serif, system-ui, sans-serif",
+    "--font-family-heading": "Unbounded, ui-sans-serif, system-ui, sans-serif",
+    "--font-family-code": "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
     "--color-syntax-comment": "light-dark(#525252, #b9b9b9)",
@@ -630,11 +630,11 @@ export const midnightTheme = {
         "ratio": 1.2
       },
       "body": {
-        "family": "IBM Plex Sans",
+        "family": "Onest",
         "fallbacks": "ui-sans-serif, system-ui, sans-serif"
       },
       "heading": {
-        "family": "Space Grotesk",
+        "family": "Unbounded",
         "fallbacks": "ui-sans-serif, system-ui, sans-serif",
         "weights": {
           "3": "bold",

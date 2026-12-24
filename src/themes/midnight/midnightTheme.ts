@@ -10,15 +10,15 @@ export const midnightTheme = defineTheme({
   name: 'midnight',
   extends: neutralTheme,
   typography: {
-    body: { family: 'IBM Plex Sans', fallbacks: 'ui-sans-serif, system-ui, sans-serif' },
+    body: { family: 'Onest', fallbacks: 'ui-sans-serif, system-ui, sans-serif' },
     heading: {
-      family: 'Space Grotesk',
+      family: 'Unbounded',
       fallbacks: 'ui-sans-serif, system-ui, sans-serif',
     },
   },
   tokens: {
     '--font-family-code':
-      "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
 
     '--color-background-body': ['#F5F7FA', '#0B1220'],
     '--color-background-surface': ['#FFFFFF', '#111A2E'],
@@ -42,10 +42,10 @@ export const midnightTheme = defineTheme({
     '--color-border-control': ['#C9D3E0', '#2A3A57'],
 
     // Display sizes: the hero name and the section heads under it.
-    '--text-display-1-size': 'clamp(2.5rem, 1.6rem + 2.6vw, 3.5rem)',
-    '--text-display-1-leading': '1.05',
+    '--text-display-1-size': 'clamp(3.25rem, 2rem + 5vw, 6rem)',
+    '--text-display-1-leading': '0.98',
     '--text-display-1-weight': '700',
-    '--text-display-3-size': 'clamp(1.75rem, 1.2rem + 1.3vw, 2.5rem)',
+    '--text-display-3-size': 'clamp(1.5rem, 1.05rem + 1.4vw, 2.375rem)',
     '--text-display-3-leading': '1.15',
     '--text-display-3-weight': '700',
   },
